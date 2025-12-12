@@ -2,17 +2,17 @@ package com.barbershop.scheduler.domain.entities;
 
 import java.util.Objects;
 
-public class Service {
+public class Services {
     private Long id;
     private String name;
     private Integer durationMinutes;
     private Double price;
 
-    public Service() {
+    public Services() {
 
     }
 
-    public Service(Long id, String name, Integer durationMinutes, Double price) {
+    public Services(Long id, String name, Integer durationMinutes, Double price) {
         this.id = id;
         this.name = name;
         this.durationMinutes = durationMinutes;
@@ -54,7 +54,7 @@ public class Service {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Service service = (Service) o;
+        Services service = (Services) o;
         return Objects.equals(id, service.id);
     }
 
