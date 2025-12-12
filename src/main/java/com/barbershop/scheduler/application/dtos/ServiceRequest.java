@@ -1,7 +1,5 @@
 package com.barbershop.scheduler.application.dtos;
 
-import com.barbershop.scheduler.domain.entities.Services;
-
 public class ServiceRequest {
     private String name;
     private Double price;
