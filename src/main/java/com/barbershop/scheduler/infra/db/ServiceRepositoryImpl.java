@@ -3,7 +3,9 @@ package com.barbershop.scheduler.infra.db;
 import com.barbershop.scheduler.domain.entities.Services;
 import com.barbershop.scheduler.domain.repositories.ServiceRepository;
 import com.barbershop.scheduler.infra.db.models.ServiceModel;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class ServiceRepositoryImpl implements ServiceRepository {
     private final  ServiceRepositoryJPA serviceRepository;
 

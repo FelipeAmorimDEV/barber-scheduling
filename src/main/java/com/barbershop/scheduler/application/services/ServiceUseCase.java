@@ -9,9 +9,11 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class ServiceUseCase {
+    private final ServiceRepository serviceRepository;
 
-    @Autowired
-    ServiceRepository serviceRepository;
+    public ServiceUseCase(ServiceRepository serviceRepository) {
+        this.serviceRepository = serviceRepository;
+    }
 
     public ServiceResponse createService(ServiceRequest dto) {
         Services service = new Services();
