@@ -1,5 +1,7 @@
 package com.barbershop.scheduler.domain.entities;
 
+import com.barbershop.scheduler.infra.db.models.ServiceModel;
+
 import java.util.Objects;
 
 public class Services {
@@ -61,5 +63,9 @@ public class Services {
     @Override
     public int hashCode() {
         return Objects.hashCode(id);
+    }
+
+    public static Services fromModel(ServiceModel model) {
+        return new Services(model.getId(), model.getName(), model.getDurationMinutes(), model.getPrice());
     }
 }
