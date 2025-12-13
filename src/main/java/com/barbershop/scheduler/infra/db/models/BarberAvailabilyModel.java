@@ -3,7 +3,7 @@ package com.barbershop.scheduler.infra.db.models;
 import com.barbershop.scheduler.domain.entities.BarberAvailabily;
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "tb_barber_availability")
@@ -17,10 +17,10 @@ public class BarberAvailabilyModel {
     private String dayOfWeek;
     
     @Column(nullable = false)
-    private LocalDateTime startTime;
+    private LocalTime startTime;
     
     @Column(nullable = false)
-    private LocalDateTime endTime;
+    private LocalTime endTime;
 
     @ManyToOne
     @JoinColumn(name = "barber_id", nullable = false)
@@ -28,7 +28,7 @@ public class BarberAvailabilyModel {
 
     public BarberAvailabilyModel() {}
 
-    public BarberAvailabilyModel(Long id, String dayOfWeek, LocalDateTime startTime, LocalDateTime endTime, BarberModel barber) {
+    public BarberAvailabilyModel(Long id, String dayOfWeek, LocalTime startTime, LocalTime endTime, BarberModel barber) {
         this.id = id;
         this.dayOfWeek = dayOfWeek;
         this.startTime = startTime;
@@ -50,17 +50,17 @@ public class BarberAvailabilyModel {
         this.dayOfWeek = dayOfWeek;
     }
     
-    public LocalDateTime getStartTime() {
+    public LocalTime getStartTime() {
         return startTime;
     }
-    public void setStartTime(LocalDateTime startTime) {
+    public void setStartTime(LocalTime startTime) {
         this.startTime = startTime;
     }
     
-    public LocalDateTime getEndTime() {
+    public LocalTime getEndTime() {
         return endTime;
     }
-    public void setEndTime(LocalDateTime endTime) {
+    public void setEndTime(LocalTime endTime) {
         this.endTime = endTime;
     }
     

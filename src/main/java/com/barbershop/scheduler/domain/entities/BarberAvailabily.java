@@ -1,19 +1,20 @@
 package com.barbershop.scheduler.domain.entities;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 public class BarberAvailabily {
     private Long id;
     private String dayOfWeek;
-    private LocalDateTime startTime;
-    private LocalDateTime endTime;
+    private LocalTime startTime;
+    private LocalTime endTime;
     private Long barberId;
 
     public BarberAvailabily() {
 
     }
 
-    public BarberAvailabily(Long id,Long barberId, String dayOfWeek, LocalDateTime startTime, LocalDateTime endTime) {
+    public BarberAvailabily(Long id,Long barberId, String dayOfWeek, LocalTime startTime, LocalTime endTime) {
         this.id = id;
         this.dayOfWeek = dayOfWeek;
         this.startTime = startTime;
@@ -36,16 +37,16 @@ public class BarberAvailabily {
     public void setDayOfWeek(String dayOfWeek) {
         this.dayOfWeek = dayOfWeek;
     }
-    public LocalDateTime getStartTime() {
+    public LocalTime getStartTime() {
         return startTime;
     }
-    public void setStartTime(LocalDateTime startTime) {
+    public void setStartTime(LocalTime startTime) {
         this.startTime = startTime;
     }
-    public LocalDateTime getEndTime() {
+    public LocalTime getEndTime() {
         return endTime;
     }
-    public void setEndTime(LocalDateTime endTime) {
+    public void setEndTime(LocalTime endTime) {
         this.endTime = endTime;
     }
     public Long getBarberId() {

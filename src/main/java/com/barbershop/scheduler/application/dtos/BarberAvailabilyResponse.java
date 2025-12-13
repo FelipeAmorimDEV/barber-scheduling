@@ -3,7 +3,7 @@ package com.barbershop.scheduler.application.dtos;
 import com.barbershop.scheduler.domain.entities.BarberAvailabily;
 import io.swagger.v3.oas.annotations.media.Schema;
 
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Schema(description = "Dados de resposta de disponibilidade de um barbeiro")
 public class BarberAvailabilyResponse {
@@ -17,15 +17,15 @@ public class BarberAvailabilyResponse {
     @Schema(description = "Dia da semana", example = "MONDAY")
     private String dayOfWeek;
     
-    @Schema(description = "Horário de início da disponibilidade", example = "2024-12-13T08:00:00")
-    private LocalDateTime startTime;
+    @Schema(description = "Horário de início da disponibilidade", example = "08:00:00")
+    private LocalTime startTime;
     
-    @Schema(description = "Horário de término da disponibilidade", example = "2024-12-13T18:00:00")
-    private LocalDateTime endTime;
+    @Schema(description = "Horário de término da disponibilidade", example = "18:00:00")
+    private LocalTime endTime;
 
     public BarberAvailabilyResponse() {}
 
-    public BarberAvailabilyResponse(Long id, Long barberId, String dayOfWeek, LocalDateTime startTime, LocalDateTime endTime) {
+    public BarberAvailabilyResponse(Long id, Long barberId, String dayOfWeek, LocalTime startTime, LocalTime endTime) {
         this.id = id;
         this.barberId = barberId;
         this.dayOfWeek = dayOfWeek;
@@ -54,17 +54,17 @@ public class BarberAvailabilyResponse {
         this.dayOfWeek = dayOfWeek;
     }
 
-    public LocalDateTime getStartTime() {
+    public LocalTime getStartTime() {
         return startTime;
     }
-    public void setStartTime(LocalDateTime startTime) {
+    public void setStartTime(LocalTime startTime) {
         this.startTime = startTime;
     }
 
-    public LocalDateTime getEndTime() {
+    public LocalTime getEndTime() {
         return endTime;
     }
-    public void setEndTime(LocalDateTime endTime) {
+    public void setEndTime(LocalTime endTime) {
         this.endTime = endTime;
     }
 

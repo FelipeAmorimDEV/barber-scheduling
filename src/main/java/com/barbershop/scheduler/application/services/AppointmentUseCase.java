@@ -17,6 +17,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -70,11 +73,18 @@ public class AppointmentUseCase {
         BarberAvailabily barberAvailabily = barberAvailabilyRepository.findByBarberIdAndDate(barber.getId(),day).orElseThrow(() -> new RuntimeException("Barber not available on this day"));
         List<Appointment> appointments = appointmentRepository.getAllOnDate(date);
 
-      
+
+        LocalTime startDay = barberAvailabily.getStartTime();
+        LocalTime endDay = barberAvailabily.getEndTime();
+        List<SlotTimeResponse> slotTimeResponses = new ArrayList<>();
+        while(startDay.isBefore(endDay)){
+            startDay = startDay.plus(service.getDurationMinutes(), ChronoUnit.MINUTES);
+            slotTimeResponses.add(new SlotTimeResponse(startDay, startDay.plus(service.getDurationMinutes(), ChronoUnit.MINUTES), true));
+        }
         System.out.println(barberAvailabily);
 
 
-        List<SlotTimeResponse> slotTimeResponses = new ArrayList<>();
+        
 
 
 
