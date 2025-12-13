@@ -35,13 +35,7 @@ public class ServiceResource {
         @ApiResponse(responseCode = "400", description = "Dados inválidos"),
         @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
     })
-    public ResponseEntity<ServiceResponse> createService(
-            @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    description = "Dados do serviço a ser criado",
-                    required = true,
-                    content = @Content(schema = @Schema(implementation = ServiceRequest.class))
-            )
-            @RequestBody ServiceRequest dto) {
+    public ResponseEntity<ServiceResponse> createService(@RequestBody ServiceRequest dto) {
         ServiceResponse service = serviceUseCase.createService(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(service);
     }
@@ -84,11 +78,6 @@ public class ServiceResource {
     public ResponseEntity<ServiceResponse> updateService(
             @Parameter(description = "ID do serviço", required = true, example = "1")
             @PathVariable Long id,
-            @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    description = "Novos dados do serviço",
-                    required = true,
-                    content = @Content(schema = @Schema(implementation = ServiceRequest.class))
-            )
             @RequestBody ServiceRequest dto) {
         ServiceResponse service = serviceUseCase.updateService(id, dto);
         return ResponseEntity.ok().body(service);

@@ -35,13 +35,7 @@ public class BarberResource {
         @ApiResponse(responseCode = "400", description = "Dados inválidos"),
         @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
     })
-    public ResponseEntity<BarberResponse> createBarber(
-            @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    description = "Dados do barbeiro a ser criado",
-                    required = true,
-                    content = @Content(schema = @Schema(implementation = BarberRequest.class))
-            )
-            @RequestBody BarberRequest dto) {
+    public ResponseEntity<BarberResponse> createBarber(@RequestBody BarberRequest dto) {
         BarberResponse barber = barberUseCase.createBarber(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(barber);
     }
@@ -84,11 +78,6 @@ public class BarberResource {
     public ResponseEntity<BarberResponse> updateBarber(
             @Parameter(description = "ID do barbeiro", required = true, example = "1")
             @PathVariable Long id,
-            @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    description = "Novos dados do barbeiro",
-                    required = true,
-                    content = @Content(schema = @Schema(implementation = BarberRequest.class))
-            )
             @RequestBody BarberRequest dto) {
         BarberResponse barber = barberUseCase.updateBarber(id, dto);
         return ResponseEntity.ok().body(barber);
