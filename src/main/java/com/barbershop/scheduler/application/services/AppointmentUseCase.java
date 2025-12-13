@@ -73,22 +73,21 @@ public class AppointmentUseCase {
         BarberAvailabily barberAvailabily = barberAvailabilyRepository.findByBarberIdAndDate(barber.getId(),day).orElseThrow(() -> new RuntimeException("Barber not available on this day"));
         List<Appointment> appointments = appointmentRepository.getAllOnDate(date);
 
-
         LocalTime startDay = barberAvailabily.getStartTime();
         LocalTime endDay = barberAvailabily.getEndTime();
         List<SlotTimeResponse> slotTimeResponses = new ArrayList<>();
-        while(startDay.isBefore(endDay)){
-            startDay = startDay.plus(service.getDurationMinutes(), ChronoUnit.MINUTES);
-            slotTimeResponses.add(new SlotTimeResponse(startDay, startDay.plus(service.getDurationMinutes(), ChronoUnit.MINUTES), true));
-        }
-        System.out.println(barberAvailabily);
-
-
         
+        while(startDay.plus(service.getDurationMinutes(), ChronoUnit.MINUTES).isBefore(endDay) || 
+              startDay.plus(service.getDurationMinutes(), ChronoUnit.MINUTES).equals(endDay)){
+            LocalTime slotEnd = startDay.plus(service.getDurationMinutes(), ChronoUnit.MINUTES);
+            slotTimeResponses.add(new SlotTimeResponse(startDay, slotEnd, true));
+            startDay = slotEnd;
+        }
+        
+        System.out.println("BarberAvailabily: " + barberAvailabily);
+        System.out.println("Total slots: " + slotTimeResponses.size());
 
-
-
-    return slotTimeResponses;
+        return slotTimeResponses;
     }
 }
 
