@@ -1,5 +1,6 @@
 package com.barbershop.scheduler.infra.http.exceptions;
 
+import com.barbershop.scheduler.domain.exceptions.BarberNotFoundException;
 import com.barbershop.scheduler.domain.exceptions.ServiceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -13,6 +14,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ServiceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleServiceNotFoundException(
             ServiceNotFoundException ex, HttpServletRequest request) {
+        
+        ErrorResponse error = new ErrorResponse(
+                HttpStatus.NOT_FOUND.value(),
+                "Not Found",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(BarberNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleBarberNotFoundException(
+            BarberNotFoundException ex, HttpServletRequest request) {
         
         ErrorResponse error = new ErrorResponse(
                 HttpStatus.NOT_FOUND.value(),
@@ -38,6 +53,4 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
 }
-
-
 
