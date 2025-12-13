@@ -8,6 +8,10 @@ import com.barbershop.scheduler.infra.db.models.BarberModel;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
 @Repository
 public class BarberAvailabilyRepositoryImpl implements BarberAvailabilyRepository {
     
@@ -34,5 +38,47 @@ public class BarberAvailabilyRepositoryImpl implements BarberAvailabilyRepositor
         // Salvar e retornar
         model = barberAvailabilyRepositoryJPA.save(model);
         return model.toDomain();
+    }
+
+    @Override
+    public Optional<BarberAvailabily> findById(Long id) {
+        return barberAvailabilyRepositoryJPA.findById(id)
+                .map(BarberAvailabilyModel::toDomain);
+    }
+
+    @Override
+    public List<BarberAvailabily> findAll() {
+        return barberAvailabilyRepositoryJPA.findAll()
+                .stream()
+                .map(BarberAvailabilyModel::toDomain)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<BarberAvailabily> findByBarberId(Long barberId) {
+        return barberAvailabilyRepositoryJPA.findByBarberId(barberId)
+                .stream()
+                .map(BarberAvailabilyModel::toDomain)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional
+    public BarberAvailabily update(BarberAvailabily barberAvailabily) {
+        // Buscar o BarberModel pelo ID
+        BarberModel barberModel = barberRepositoryJPA.findById(barberAvailabily.getBarberId())
+                .orElseThrow(() -> new BarberNotFoundException(barberAvailabily.getBarberId()));
+        
+        // Converter para Model passando o BarberModel
+        BarberAvailabilyModel model = BarberAvailabilyModel.fromDomain(barberAvailabily, barberModel);
+        
+        // Salvar e retornar
+        model = barberAvailabilyRepositoryJPA.save(model);
+        return model.toDomain();
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        barberAvailabilyRepositoryJPA.deleteById(id);
     }
 }
