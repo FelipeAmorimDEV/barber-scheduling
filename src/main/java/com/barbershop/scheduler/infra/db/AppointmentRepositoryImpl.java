@@ -10,6 +10,9 @@ import com.barbershop.scheduler.infra.db.models.ServiceModel;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
+import java.util.List;
+
 @Repository
 public class AppointmentRepositoryImpl implements AppointmentRepository {
     
@@ -43,6 +46,11 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
         // Salvar e retornar
         model = appointmentRepositoryJPA.save(model);
         return model.toDomain();
+    }
+
+    @Override
+    public List<Appointment> getAllOnDate(LocalDate date) {
+        return List.of();
     }
 }
 

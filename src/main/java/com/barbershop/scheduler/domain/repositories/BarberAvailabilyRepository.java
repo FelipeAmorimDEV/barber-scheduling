@@ -9,6 +9,7 @@ import java.util.Optional;
 public interface BarberAvailabilyRepository {
     BarberAvailabily create(BarberAvailabily barberAvailabily);
     Optional<BarberAvailabily> findById(Long id);
+    Optional<BarberAvailabily> findByBarberIdAndDate(Long id, String date);
     List<BarberAvailabily> findAll();
     List<BarberAvailabily> findByBarberId(Long barberId);
     BarberAvailabily update(BarberAvailabily barberAvailabily);

@@ -47,6 +47,12 @@ public class BarberAvailabilyRepositoryImpl implements BarberAvailabilyRepositor
     }
 
     @Override
+    public Optional<BarberAvailabily> findByBarberIdAndDate(Long id, String date) {
+        return barberAvailabilyRepositoryJPA.findByBarberIdAndDate(id, date)
+                .map(BarberAvailabilyModel::toDomain);
+    }
+
+    @Override
     public List<BarberAvailabily> findAll() {
         return barberAvailabilyRepositoryJPA.findAll()
                 .stream()
