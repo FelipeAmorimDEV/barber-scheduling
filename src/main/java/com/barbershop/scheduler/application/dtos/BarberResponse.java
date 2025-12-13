@@ -1,13 +1,23 @@
 package com.barbershop.scheduler.application.dtos;
 
 import com.barbershop.scheduler.domain.entities.Barber;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.time.LocalDateTime;
 
+@Schema(description = "Dados de resposta de um barbeiro")
 public class BarberResponse {
+    
+    @Schema(description = "ID único do barbeiro", example = "1")
     private Long id;
+    
+    @Schema(description = "Nome do barbeiro", example = "João Silva")
     private String name;
+    
+    @Schema(description = "Status de atividade do barbeiro", example = "true")
     private Boolean active;
+    
+    @Schema(description = "Data e hora de criação do registro", example = "2024-12-13T10:30:00")
     private LocalDateTime createdAt;
 
     public BarberResponse() {}

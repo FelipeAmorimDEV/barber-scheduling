@@ -1,7 +1,14 @@
 package com.barbershop.scheduler.application.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "Dados para criação ou atualização de um barbeiro")
 public class BarberRequest {
+    
+    @Schema(description = "Nome do barbeiro", example = "João Silva")
     private String name;
+    
+    @Schema(description = "Status de atividade do barbeiro", example = "true")
     private Boolean active;
 
     public BarberRequest() {}
