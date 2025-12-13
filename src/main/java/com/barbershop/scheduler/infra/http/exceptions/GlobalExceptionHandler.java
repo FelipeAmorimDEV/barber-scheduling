@@ -1,5 +1,6 @@
 package com.barbershop.scheduler.infra.http.exceptions;
 
+import com.barbershop.scheduler.domain.exceptions.BarberAvailabilityNotFoundException;
 import com.barbershop.scheduler.domain.exceptions.BarberNotFoundException;
 import com.barbershop.scheduler.domain.exceptions.ServiceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,6 +29,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BarberNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleBarberNotFoundException(
             BarberNotFoundException ex, HttpServletRequest request) {
+        
+        ErrorResponse error = new ErrorResponse(
+                HttpStatus.NOT_FOUND.value(),
+                "Not Found",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(BarberAvailabilityNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleBarberAvailabilityNotFoundException(
+            BarberAvailabilityNotFoundException ex, HttpServletRequest request) {
         
         ErrorResponse error = new ErrorResponse(
                 HttpStatus.NOT_FOUND.value(),
