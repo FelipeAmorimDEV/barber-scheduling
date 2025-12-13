@@ -1,11 +1,21 @@
 package com.barbershop.scheduler.application.dtos;
 
 import com.barbershop.scheduler.domain.entities.Services;
+import io.swagger.v3.oas.annotations.media.Schema;
 
+@Schema(description = "Dados de resposta de um serviço")
 public class ServiceResponse {
+    
+    @Schema(description = "ID único do serviço", example = "1")
     private Long id;
+    
+    @Schema(description = "Nome do serviço", example = "Corte de Cabelo")
     private String name;
+    
+    @Schema(description = "Duração do serviço em minutos", example = "30")
     private Integer durationMinutes;
+    
+    @Schema(description = "Preço do serviço", example = "50.00")
     private Double price;
 
     public ServiceResponse(Long id, String name, Integer durationMinutes, Double price) {
