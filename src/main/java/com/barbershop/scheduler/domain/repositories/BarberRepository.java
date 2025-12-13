@@ -1,4 +1,7 @@
 package com.barbershop.scheduler.domain.repositories;
 
-public class BarberRepository {
+import com.barbershop.scheduler.domain.entities.Barber;
+
+public interface BarberRepository {
+    Barber create(Barber barber);
 }
