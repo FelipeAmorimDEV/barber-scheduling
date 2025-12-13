@@ -16,14 +16,25 @@ public class BarberAvailabilyRequest {
     @Schema(description = "Horário de término da disponibilidade", example = "2024-12-13T18:00:00")
     private LocalDateTime endTime;
 
+    @Schema(description = "Id do barbeiro", example = "1")
+    private Long barberId;
+
     public BarberAvailabilyRequest() {
 
     }
 
-    public BarberAvailabilyRequest(String dayOfWeek, LocalDateTime startTime, LocalDateTime endTime) {
+    public BarberAvailabilyRequest(Long barberId, String dayOfWeek, LocalDateTime startTime, LocalDateTime endTime) {
         this.dayOfWeek = dayOfWeek;
         this.startTime = startTime;
         this.endTime = endTime;
+        this.barberId = barberId;
+    }
+
+    public Long getBarberId() {
+        return barberId;
+    }
+    public void setBarberId(Long barberId) {
+        this.barberId = barberId;
     }
 
     public String getDayOfWeek() {

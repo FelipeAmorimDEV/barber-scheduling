@@ -7,17 +7,18 @@ public class BarberAvailabily {
     private String dayOfWeek;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
-    private Barber barber;
+    private Long barberId;
 
     public BarberAvailabily() {
 
     }
 
-    public BarberAvailabily(Long id, String dayOfWeek, LocalDateTime startTime, LocalDateTime endTime) {
+    public BarberAvailabily(Long id,Long barberId, String dayOfWeek, LocalDateTime startTime, LocalDateTime endTime) {
         this.id = id;
         this.dayOfWeek = dayOfWeek;
         this.startTime = startTime;
         this.endTime = endTime;
+        this.barberId = barberId;
 
     }
 
@@ -47,10 +48,10 @@ public class BarberAvailabily {
     public void setEndTime(LocalDateTime endTime) {
         this.endTime = endTime;
     }
-    public Barber getBarber() {
-        return barber;
+    public Long getBarberId() {
+        return barberId;
     }
-    public void setBarber(Barber barber) {
-        this.barber = barber;
+    public void setBarberId(Long barberId) {
+        this.barberId = barberId;
     }
 }
